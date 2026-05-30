@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      STORE_INTEL_DB: /app/data/store_intelligence.db
+      POS_CSV_PATH: /app/data/pos_transactions.csv
+      STORE_LAYOUT_PATH: /app/data/store_layout.json
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health').read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5

@@ -1,0 +1,2 @@
+"""CCTV to event pipeline."""
+

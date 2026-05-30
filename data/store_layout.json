@@ -1,0 +1,14 @@
+{
+  "stores": {
+    "STORE_BLR_002": {
+      "opening_hours": {"open": "10:00", "close": "22:00", "timezone": "Asia/Kolkata"},
+      "zones": ["ENTRY", "SKINCARE", "MAKEUP", "HAIRCARE", "BILLING"],
+      "cameras": {
+        "CAM_ENTRY_01": ["ENTRY"],
+        "CAM_FLOOR_01": ["SKINCARE", "MAKEUP", "HAIRCARE"],
+        "CAM_BILLING_01": ["BILLING"]
+      }
+    }
+  }
+}
+

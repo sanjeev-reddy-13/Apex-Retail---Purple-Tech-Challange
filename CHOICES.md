@@ -1,0 +1,23 @@
+# CHOICES
+
+## 1. Detection Model Choice
+
+Options considered were YOLOv8/YOLOv9 with ByteTrack, RT-DETR with ByteTrack, MediaPipe person detection, and a VLM-based frame understanding approach. AI suggested YOLOv8 plus ByteTrack as the most pragmatic default because it has strong person detection support, many examples, and a clean path to real-time inference. It also suggested OSNet-style re-identification for cross-camera continuity.
+
+I chose YOLOv8 plus ByteTrack as the primary local video path, with OpenCV HOG/motion tracking as a fallback for machines that cannot load model weights. This is a conscious hackathon trade-off. YOLOv8n gives a CPU-friendly person detector, ByteTrack improves identity continuity through short occlusions and group movement, and the fallback keeps Docker/API demos reliable. For re-entry and camera overlap, I added a lightweight appearance registry: it stores compact color signatures per visitor and reuses IDs when later tracks are visually close in the same store. The code preserves the intended model boundary: `pipeline/detect.py` owns detector/tracker/re-ID execution, while `pipeline/tracker.py` remains a fallback association module. In a production rollout, I would tune YOLOv8n or YOLOv8s per camera, calibrate zone polygons, and replace the color signature with OSNet/torchreid embeddings after camera calibration and validation data exist.
+
+I considered using a VLM for staff detection and zone classification. The exploratory prompt was: "Given anonymised retail CCTV frames with faces blurred, identify whether each visible person appears to be staff based on uniform-like clothing and identify the most likely store zone from visible shelf/product context. Return JSON with person index, staff likelihood, zone, confidence, and uncertainty notes." I did not ship this path because sending frames to a hosted VLM would add latency, privacy review, API-key setup, and non-determinism. In a local evaluation it also makes repeatability harder. The final implementation uses YOLO/ByteTrack for people, camera id plus simple geometry for zone assignment, and a lightweight uniform-color heuristic for staff. That is less semantically rich than a VLM, but deterministic and easy to explain.
+
+## 2. Event Schema Design
+
+Options considered were a very normalized schema with separate visitor, session, zone, and queue tables; a compact analytics-only schema; and the challenge's event-first JSON schema. AI suggested preserving the challenge schema exactly and putting extra operational context in `metadata`. I accepted that suggestion.
+
+The chosen schema uses one immutable event record with `event_id`, `store_id`, `camera_id`, `visitor_id`, `event_type`, timestamp, optional `zone_id`, optional `dwell_ms`, `is_staff`, confidence, and metadata. This makes ingestion idempotent, retry-safe, and easy to validate. It also lets detection confidence travel with the business signal. I avoided requiring separate session creation APIs because the pipeline can emit events offline or in real time, and the API should not depend on detector internals. The main risk is that `visitor_id` quality depends on tracking/re-ID quality. I made that risk visible through confidence fields and by computing funnel counts at session level rather than raw event level.
+
+## 3. API Architecture Choice
+
+Options considered were FastAPI with SQLite, FastAPI with Postgres, Django REST Framework, and a streaming-first service with Kafka plus materialized metrics. AI suggested FastAPI with Postgres and Redis for production readiness. I accepted FastAPI but rejected mandatory Postgres/Redis for the base submission because the acceptance gate emphasizes `docker compose up` and working endpoints more than distributed infrastructure.
+
+The final API uses FastAPI, Pydantic validation, and SQLite. It keeps all write behavior in `app/ingestion.py`, persistence in `app/storage.py`, and metric logic in `app/analytics.py`. This separation makes it easy to replace SQLite later. The API computes metrics on read because the dataset is small and this avoids background worker complexity. At 40 live stores, the first thing to change would be metric materialization: a stream consumer would update per-store/session aggregates while the API serves cached snapshots. For the challenge scale, read-time computation is more transparent, testable, and less failure-prone.
+
+The API also returns HTTP 503 for database failures, avoids raw stack traces, logs structured request fields, and handles partial success on ingestion. These choices target the scoring rubric directly while keeping the code small enough to explain in a 30-minute follow-up video.
