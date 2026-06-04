@@ -83,8 +83,8 @@ def replay_events(
     return responses
 
 
-def synthetic_events(store_id: str = "STORE_BLR_002", visitors: int = 24) -> list[dict]:
-    base = datetime(2026, 3, 3, 14, 0, tzinfo=timezone.utc)
+def synthetic_events(store_id: str = "ST1008", visitors: int = 24) -> list[dict]:
+    base = datetime(2026, 4, 10, 12, 0, tzinfo=timezone.utc)
     zones = ["SKINCARE", "MAKEUP", "HAIRCARE", "BILLING"]
     events: list[dict] = []
     for idx in range(visitors):

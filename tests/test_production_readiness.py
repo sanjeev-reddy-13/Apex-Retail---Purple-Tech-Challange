@@ -18,11 +18,22 @@ def test_ingest_structured_log_includes_required_fields(client, caplog):
 
     record = json.loads(caplog.records[-1].message)
     assert record["trace_id"]
-    assert record["store_id"] == "STORE_BLR_002"
+    assert record["store_id"] == "ST1008"
     assert record["endpoint"] == "/events/ingest"
     assert record["event_count"] == 1
     assert record["status_code"] == 200
     assert isinstance(record["latency_ms"], float)
+
+
+def test_store_endpoint_log_includes_path_store_id(client, caplog):
+    caplog.set_level(logging.INFO, logger="store_intelligence")
+    response = client.get("/stores/ST1008/metrics")
+    assert response.status_code == 200
+
+    record = json.loads(caplog.records[-1].message)
+    assert record["store_id"] == "ST1008"
+    assert record["endpoint"] == "/stores/ST1008/metrics"
+    assert record["status_code"] == 200
 
 
 def test_database_unavailable_returns_structured_503(client, monkeypatch):
@@ -32,7 +43,7 @@ def test_database_unavailable_returns_structured_503(client, monkeypatch):
         raise StorageUnavailable("database unavailable")
 
     monkeypatch.setattr(main, "compute_metrics", fail)
-    response = client.get("/stores/STORE_BLR_002/metrics")
+    response = client.get("/stores/ST1008/metrics")
     assert response.status_code == 503
     assert response.json() == {"detail": "database unavailable", "code": "DB_UNAVAILABLE"}
 
@@ -44,7 +55,7 @@ def test_all_staff_clip_returns_zero_customer_metrics(client):
     response = client.post("/events/ingest", json={"events": events})
     assert response.status_code == 200
 
-    metrics = client.get("/stores/STORE_BLR_002/metrics").json()
+    metrics = client.get("/stores/ST1008/metrics").json()
     assert metrics["unique_visitors"] == 0
     assert metrics["conversion_rate"] == 0.0
     assert metrics["average_dwell_per_zone"] == []

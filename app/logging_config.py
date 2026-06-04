@@ -20,7 +20,7 @@ async def request_logger(
     request.state.trace_id = trace_id
     started = time.perf_counter()
     status_code = 500
-    store_id = request.path_params.get("id") or request.query_params.get("store_id")
+    store_id = request.query_params.get("store_id")
     try:
         response = await call_next(request)
         status_code = response.status_code
@@ -29,7 +29,7 @@ async def request_logger(
     finally:
         latency_ms = round((time.perf_counter() - started) * 1000, 2)
         event_count = getattr(request.state, "event_count", None)
-        store_id = store_id or getattr(request.state, "store_id", None)
+        store_id = store_id or request.path_params.get("id") or getattr(request.state, "store_id", None)
         logger.info(
             json.dumps(
                 {

@@ -8,8 +8,8 @@ AI-powered store intelligence system for the Purplle Tech Challenge 2026 Round 2
 git clone <your-repo-url>
 cd store-intelligence
 docker compose up --build
-python -m pipeline.detect --output data/events.jsonl --api-url http://localhost:8000
-curl http://localhost:8000/stores/STORE_BLR_002/metrics
+python -m pipeline.run_all --input-dir "Store 1" --input-dir "Store 2" --output data/all_cctv_events.jsonl --api-url http://localhost:8000
+curl http://localhost:8000/stores/ST1008/metrics
 ```
 
 The API runs at `http://localhost:8000`. The live web dashboard is available at `http://localhost:8000/dashboard`.
@@ -27,19 +27,38 @@ Production-readiness checks are covered by tests: structured request logs includ
 
 ## Running Detection on Clips
 
-Do not copy CCTV files into the repository. Keep them in Downloads or another local folder and pass the clip path:
+Do not upload CCTV files to GitHub. For local evaluation, this workspace expects the extracted folders `Store 1` and `Store 2` beside the source code, or you can pass absolute paths from Downloads.
 
 ```powershell
-python -m pipeline.detect --input "C:\Users\sanje\Downloads\CCTV Footage\CAM 1.mp4" --store-id STORE_BLR_002 --camera-id CAM_ENTRY_01 --output data/events.jsonl --api-url http://localhost:8000 --model yolov8n.pt --tracker bytetrack.yaml --conf 0.15 --imgsz 960 --frame-step 5 --registry data/visitor_registry.json
+python -m pipeline.detect --input "Store 1\CAM 3 - entry.mp4" --store-id ST1008 --camera-id ST1008_ENTRY_01 --output data/events.jsonl --api-url http://localhost:8000 --model yolov8n.pt --tracker bytetrack.yaml --conf 0.15 --imgsz 960 --frame-step 5 --registry data/ST1008_visitor_registry.json
+```
+
+To process both stores across all available angles, use the combined runner. It creates one per-store appearance registry so overlapping cameras and re-entry have a chance to reuse the same visitor token without mixing identities across stores:
+
+```powershell
+python -m pipeline.run_all --input-dir "Store 1" --input-dir "Store 2" --output data/all_cctv_events.jsonl --api-url http://localhost:8000 --model yolov8n.pt --tracker bytetrack.yaml --conf 0.15 --imgsz 960 --frame-step 5 --registry-dir data
+```
+
+Default camera mapping for the current resource folders:
+
+```text
+Store 1/CAM 1 - zone.mp4 -> ST1008_ZONE_01 (zone)
+Store 1/CAM 2 - zone.mp4 -> ST1008_ZONE_02 (zone)
+Store 1/CAM 3 - entry.mp4 -> ST1008_ENTRY_01 (entry)
+Store 1/CAM 5 - billing.mp4 -> ST1008_BILLING_01 (billing)
+Store 2/entry 1.mp4 -> ST2001_ENTRY_01 (entry)
+Store 2/entry 2.mp4 -> ST2001_ENTRY_02 (entry)
+Store 2/zone.mp4 -> ST2001_ZONE_01 (zone)
+Store 2/billing_area.mp4 -> ST2001_BILLING_01 (billing)
 ```
 
 On Linux/macOS:
 
 ```bash
-API_URL=http://localhost:8000 STORE_ID=STORE_BLR_002 ./pipeline/run.sh "/path/to/CAM 1.mp4"
+API_URL=http://localhost:8000 STORE_ID=ST1008 ./pipeline/run.sh "/path/to/CAM 1 - zone.mp4"
 ```
 
-The current pipeline uses YOLOv8 + ByteTrack as the primary video path. When a video is provided, `pipeline/detect.py` runs Ultralytics YOLO person detection with `bytetrack.yaml`, classifies entry/floor/billing zones, flags likely staff with a lightweight uniform heuristic, and emits schema-valid events with confidence values. It also writes an appearance registry through `--registry`; run entry, floor, and billing clips with the same registry path to deduplicate overlapping cameras and emit `REENTRY` when a previously exited visitor returns. The default video settings now favor detection quality: lower person confidence threshold, `960px` inference, and every fifth frame. The event builder emits repeated 30-second dwell events, zone exits, and billing abandon events when no POS transaction appears within the required five-minute window. If the evaluator machine cannot load YOLO weights, it falls back to OpenCV HOG and frame-difference motion tracking so the API and dashboard still remain runnable. Use `--frame-step 1` for the highest-fidelity pass, or a larger value for quick smoke checks.
+The current pipeline uses YOLOv8 + ByteTrack as the primary video path. When a video is provided, `pipeline/detect.py` runs Ultralytics YOLO person detection with `bytetrack.yaml`, classifies entry/floor/billing zones, flags likely staff with a lightweight uniform heuristic, and emits schema-valid events with confidence values. It also writes an appearance registry through `--registry`; run entry, floor, and billing clips with the same registry path to deduplicate overlapping cameras and emit `REENTRY` when a previously exited visitor returns. The default video settings now favor detection quality: lower person confidence threshold, `960px` inference, and every fifth frame. The event timestamps are scaled to the challenge's 20-minute clip window when local video files are shorter, which keeps the billing events comparable with POS transaction timestamps. The event builder emits repeated 30-second dwell events, zone exits, and billing abandon events when no POS transaction appears within the required five-minute window. If the evaluator machine cannot load YOLO weights, it falls back to OpenCV HOG and frame-difference motion tracking so the API and dashboard still remain runnable. Use `--frame-step 1` for the highest-fidelity pass, or a larger value for quick smoke checks.
 
 ## Local Development
 
@@ -61,9 +80,9 @@ The SQLite database defaults to `data/store_intelligence.db`. Override paths wit
 ## API Example
 
 ```bash
-python -m pipeline.detect --output data/events.jsonl
-python -m pipeline.detect --output data/events.jsonl --api-url http://localhost:8000
-curl http://localhost:8000/stores/STORE_BLR_002/funnel
+python -m pipeline.run_all --input-dir "Store 1" --input-dir "Store 2" --output data/all_cctv_events.jsonl
+python -m pipeline.run_all --input-dir "Store 1" --input-dir "Store 2" --output data/all_cctv_events.jsonl --api-url http://localhost:8000
+curl http://localhost:8000/stores/ST1008/funnel
 ```
 
 ## Dashboard
@@ -85,7 +104,7 @@ Both update while events are ingested, proving the path from event stream to API
 Bonus Part E simulated real-time proof:
 
 ```powershell
-python -m pipeline.detect --input "C:\Users\sanje\Downloads\CCTV Footage\CAM 1.mp4" --store-id STORE_BLR_002 --camera-id CAM_ENTRY_01 --output data/events.jsonl --model yolov8n.pt --tracker bytetrack.yaml --conf 0.15 --imgsz 960 --frame-step 5
+python -m pipeline.detect --input "Store 1\CAM 3 - entry.mp4" --store-id ST1008 --camera-id ST1008_ENTRY_01 --output data/events.jsonl --model yolov8n.pt --tracker bytetrack.yaml --conf 0.15 --imgsz 960 --frame-step 5
 python -m pipeline.replay data/events.jsonl --api-url http://localhost:8000 --delay 1 --batch-size 1
 ```
 

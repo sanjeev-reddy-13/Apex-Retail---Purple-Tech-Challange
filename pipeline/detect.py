@@ -10,6 +10,7 @@ from typing import Iterable
 
 from pipeline.emit import event, post_events, synthetic_events, write_jsonl
 from pipeline.tracker import CentroidTracker, Detection
+from app.storage import parse_dt
 
 PERSON_CLASS_ID = 0
 DEFAULT_MODEL = os.getenv("YOLO_MODEL", "yolov8n.pt")
@@ -17,6 +18,8 @@ DEFAULT_TRACKER = os.getenv("YOLO_TRACKER", "bytetrack.yaml")
 DEFAULT_REGISTRY = Path(os.getenv("VISITOR_REGISTRY", "data/visitor_registry.json"))
 DEFAULT_LAYOUT = Path(os.getenv("STORE_LAYOUT_PATH", "data/store_layout.json"))
 DEFAULT_POS = Path(os.getenv("POS_CSV_PATH", "data/pos_transactions.csv"))
+DEFAULT_CLIP_WINDOW_SECONDS = float(os.getenv("CLIP_WINDOW_SECONDS", "1200"))
+DEFAULT_CLIP_START = datetime(2026, 4, 10, 12, 15, tzinfo=timezone.utc)
 REID_DISTANCE_THRESHOLD = 0.22
 BILLING_ZONES = {"BILLING", "BILLING_COUNTER", "POS", "QUEUE"}
 
@@ -189,6 +192,13 @@ def _event_source(camera_id: str) -> str:
     return "floor_camera"
 
 
+def _clip_time_scale(fps: float, total_frames: int) -> float:
+    actual_seconds = total_frames / fps if fps and total_frames else 0
+    if actual_seconds <= 0:
+        return 1.0
+    return max(DEFAULT_CLIP_WINDOW_SECONDS / actual_seconds, 1.0)
+
+
 def _load_pos_times(store_id: str, path: Path = DEFAULT_POS) -> list[datetime]:
     if not path.exists():
         return []
@@ -200,7 +210,13 @@ def _load_pos_times(store_id: str, path: Path = DEFAULT_POS) -> list[datetime]:
             if row.get("store_id") != store_id:
                 continue
             try:
-                timestamp = datetime.fromisoformat(str(row["timestamp"]).replace("Z", "+00:00"))
+                if row.get("timestamp"):
+                    timestamp = parse_dt(str(row["timestamp"]))
+                else:
+                    timestamp = datetime.strptime(
+                        f"{row['order_date']} {row['order_time']}",
+                        "%d-%m-%Y %H:%M:%S",
+                    ).replace(tzinfo=timezone.utc)
             except Exception:
                 continue
             timestamps.append(timestamp.astimezone(timezone.utc))
@@ -581,11 +597,13 @@ def _detect_people_hog(
     fps = cap.get(cv2.CAP_PROP_FPS) or 15
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 1920)
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 1080)
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    time_scale = _clip_time_scale(fps, total_frames)
     hog = cv2.HOGDescriptor()
     hog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
     tracker = CentroidTracker(max_distance=max(width, height) * 0.10, max_missed=8)
     sessions: dict[int, TrackSession] = {}
-    clip_start = datetime(2026, 3, 3, 14, 0, tzinfo=timezone.utc)
+    clip_start = DEFAULT_CLIP_START
     frame_index = 0
 
     while True:
@@ -623,7 +641,7 @@ def _detect_people_hog(
                 )
             )
         assigned = tracker.update(detections)
-        frame_time = clip_start + timedelta(seconds=frame_index / fps)
+        frame_time = clip_start + timedelta(seconds=(frame_index / fps) * time_scale)
         _build_track_events(
             store_id=store_id,
             camera_id=camera_id,
@@ -657,11 +675,13 @@ def _detect_people_yolo_bytetrack(
     fps = cap.get(cv2.CAP_PROP_FPS) or 15
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 1920)
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 1080)
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    time_scale = _clip_time_scale(fps, total_frames)
     cap.release()
 
     model = YOLO(model_name)
     sessions: dict[int, TrackSession] = {}
-    clip_start = datetime(2026, 3, 3, 14, 0, tzinfo=timezone.utc)
+    clip_start = DEFAULT_CLIP_START
     results = model.track(
         source=str(video),
         stream=True,
@@ -699,7 +719,9 @@ def _detect_people_yolo_bytetrack(
                 if frame is not None
                 else None,
             )
-        frame_time = clip_start + timedelta(seconds=(result_index * max(frame_step, 1)) / fps)
+        frame_time = clip_start + timedelta(
+            seconds=((result_index * max(frame_step, 1)) / fps) * time_scale
+        )
         _build_track_events(
             store_id=store_id,
             camera_id=camera_id,
@@ -726,9 +748,11 @@ def _detect_motion_tracks(
     fps = cap.get(cv2.CAP_PROP_FPS) or 15
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 1920)
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 1080)
+    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    time_scale = _clip_time_scale(fps, total_frames)
     tracker = CentroidTracker(max_distance=max(width, height) * 0.10, max_missed=8)
     sessions: dict[int, TrackSession] = {}
-    clip_start = datetime(2026, 3, 3, 14, 0, tzinfo=timezone.utc)
+    clip_start = DEFAULT_CLIP_START
     frame_index = 0
     min_area = max((width * height) * 0.002, 1800)
     previous_gray = None
@@ -773,7 +797,7 @@ def _detect_motion_tracks(
                 )
             )
         assigned = tracker.update(detections[:8])
-        frame_time = clip_start + timedelta(seconds=frame_index / fps)
+        frame_time = clip_start + timedelta(seconds=(frame_index / fps) * time_scale)
         _build_track_events(
             store_id=store_id,
             camera_id=camera_id,

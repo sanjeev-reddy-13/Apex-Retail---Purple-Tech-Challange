@@ -38,6 +38,28 @@ def serialize_dt(value: datetime) -> str:
     return value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def _parse_pos_datetime(row: dict[str, str]) -> datetime:
+    timestamp = row.get("timestamp")
+    if timestamp:
+        return parse_dt(timestamp)
+
+    order_date = row.get("order_date")
+    order_time = row.get("order_time")
+    if not order_date or not order_time:
+        raise ValueError("POS row must include timestamp or order_date/order_time")
+
+    parsed = datetime.strptime(f"{order_date} {order_time}", "%d-%m-%Y %H:%M:%S")
+    return parsed.replace(tzinfo=timezone.utc)
+
+
+def _pos_transaction_id(row: dict[str, str]) -> str:
+    return row.get("transaction_id") or row.get("order_id") or ""
+
+
+def _pos_amount(row: dict[str, str]) -> float:
+    return float(row.get("basket_value_inr") or row.get("total_amount") or 0)
+
+
 def db_path() -> Path:
     return Path(os.getenv("STORE_INTEL_DB", str(DEFAULT_DB)))
 
@@ -145,15 +167,17 @@ def load_pos_transactions(path: Path | None = None) -> list[dict[str, object]]:
     if not pos_path.exists():
         return []
     with pos_path.open(newline="", encoding="utf-8") as handle:
-        return [
-            {
-                "store_id": row["store_id"],
-                "transaction_id": row["transaction_id"],
-                "timestamp": parse_dt(row["timestamp"]),
-                "basket_value_inr": float(row.get("basket_value_inr") or 0),
-            }
-            for row in csv.DictReader(handle)
-        ]
+        transactions: list[dict[str, object]] = []
+        for row in csv.DictReader(handle):
+            transactions.append(
+                {
+                    "store_id": row["store_id"],
+                    "transaction_id": _pos_transaction_id(row),
+                    "timestamp": _parse_pos_datetime(row),
+                    "basket_value_inr": _pos_amount(row),
+                }
+            )
+        return transactions
 
 
 def load_store_layout(path: Path | None = None) -> dict[str, object]:
@@ -162,4 +186,3 @@ def load_store_layout(path: Path | None = None) -> dict[str, object]:
         return {"stores": {}}
     with layout_path.open(encoding="utf-8") as handle:
         return json.load(handle)
-

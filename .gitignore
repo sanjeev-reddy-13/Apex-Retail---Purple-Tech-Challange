@@ -12,9 +12,16 @@ venv/
 data/raw/
 data/videos/
 data/*.jsonl
+!data/sample_events.jsonl
 data/**/*.mp4
 data/**/*.mov
 data/**/*.avi
 data/**/*.mkv
+*.mp4
+*.mov
+*.avi
+*.mkv
 *.zip
 CCTV Footage*/
+Store 1*/
+Store 2*/

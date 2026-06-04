@@ -128,7 +128,7 @@ def dashboard() -> str:
   <header>
     <h1>Apex Store Intelligence</h1>
     <div>
-      <input id="store" value="STORE_BLR_002" aria-label="store id">
+      <input id="store" value="ST1008" aria-label="store id">
       <button onclick="refresh()">Refresh</button>
     </div>
   </header>

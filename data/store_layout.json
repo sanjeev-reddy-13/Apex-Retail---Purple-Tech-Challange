@@ -1,14 +1,24 @@
 {
   "stores": {
-    "STORE_BLR_002": {
+    "ST1008": {
       "opening_hours": {"open": "10:00", "close": "22:00", "timezone": "Asia/Kolkata"},
       "zones": ["ENTRY", "SKINCARE", "MAKEUP", "HAIRCARE", "BILLING"],
       "cameras": {
-        "CAM_ENTRY_01": ["ENTRY"],
-        "CAM_FLOOR_01": ["SKINCARE", "MAKEUP", "HAIRCARE"],
-        "CAM_BILLING_01": ["BILLING"]
+        "ST1008_ENTRY_01": ["ENTRY"],
+        "ST1008_ZONE_01": ["SKINCARE", "MAKEUP", "HAIRCARE"],
+        "ST1008_ZONE_02": ["SKINCARE", "MAKEUP", "HAIRCARE"],
+        "ST1008_BILLING_01": ["BILLING"]
+      }
+    },
+    "ST2001": {
+      "opening_hours": {"open": "10:00", "close": "22:00", "timezone": "Asia/Kolkata"},
+      "zones": ["ENTRY", "SKINCARE", "MAKEUP", "HAIRCARE", "BILLING"],
+      "cameras": {
+        "ST2001_ENTRY_01": ["ENTRY"],
+        "ST2001_ENTRY_02": ["ENTRY"],
+        "ST2001_ZONE_01": ["SKINCARE", "MAKEUP", "HAIRCARE"],
+        "ST2001_BILLING_01": ["BILLING"]
       }
     }
   }
 }
-
