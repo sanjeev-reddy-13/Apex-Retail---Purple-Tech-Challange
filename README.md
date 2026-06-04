@@ -113,3 +113,5 @@ Keep `http://localhost:8000/dashboard` open while `pipeline.replay` runs; the vi
 ## Repository Safety
 
 `.gitignore` excludes ZIP files, video formats, and raw footage folders. The repository includes only small CSV/JSON fixtures needed for tests and demo runs. Do not upload the challenge videos or extracted raw footage to GitHub.
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a8ceaa11-591a-4097-8094-bc1d954679c3" />
