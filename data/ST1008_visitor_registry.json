@@ -1,0 +1,388 @@
+{
+  "visitors": [
+    {
+      "appearance": [
+        0.3103,
+        0.2669,
+        0.297,
+        0.2915,
+        0.3406,
+        0.399
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_BILLING_01",
+      "last_seen": "2026-04-10T12:21:55.584416Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_276070"
+    },
+    {
+      "appearance": [
+        0.4266,
+        0.109,
+        0.5553,
+        0.3413,
+        0.2524,
+        0.3773
+      ],
+      "is_staff": false,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:19:23.751987Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_030377"
+    },
+    {
+      "appearance": [
+        0.4946,
+        0.1514,
+        0.2898,
+        0.3276,
+        0.245,
+        0.3671
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:14:37.583466Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_487168"
+    },
+    {
+      "appearance": [
+        0.3931,
+        0.1163,
+        0.5329,
+        0.3308,
+        0.2641,
+        0.3813
+      ],
+      "is_staff": false,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:32:29.284579Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_192755"
+    },
+    {
+      "appearance": [
+        0.234,
+        0.2477,
+        0.3174,
+        0.1682,
+        0.3637,
+        0.2875
+      ],
+      "is_staff": false,
+      "last_camera_id": "ST1008_ZONE_01",
+      "last_seen": "2026-04-10T12:03:26.057715Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_414942"
+    },
+    {
+      "appearance": [
+        0.1898,
+        0.2259,
+        0.3014,
+        0.1796,
+        0.1986,
+        0.1787
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_01",
+      "last_seen": "2026-04-10T12:32:10.288576Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_143117"
+    },
+    {
+      "appearance": [
+        0.2356,
+        0.2269,
+        0.2321,
+        0.1168,
+        0.1302,
+        0.1458
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_01",
+      "last_seen": "2026-04-10T12:04:51.915097Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_187106"
+    },
+    {
+      "appearance": [
+        0.289,
+        0.2363,
+        0.449,
+        0.2035,
+        0.3065,
+        0.3086
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_01",
+      "last_seen": "2026-04-10T12:15:27.259719Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_109184"
+    },
+    {
+      "appearance": [
+        0.2128,
+        0.2093,
+        0.2074,
+        0.1277,
+        0.1832,
+        0.1766
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_01",
+      "last_seen": "2026-04-10T12:08:52.315764Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_988674"
+    },
+    {
+      "appearance": [
+        0.1898,
+        0.304,
+        0.4649,
+        0.27,
+        0.2098,
+        0.332
+      ],
+      "is_staff": false,
+      "last_camera_id": "ST1008_ZONE_01",
+      "last_seen": "2026-04-10T12:27:52.716432Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_942251"
+    },
+    {
+      "appearance": [
+        0.3097,
+        0.1739,
+        0.305,
+        0.2639,
+        0.2424,
+        0.2323
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_01",
+      "last_seen": "2026-04-10T12:30:44.431195Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_965542"
+    },
+    {
+      "appearance": [
+        0.5492,
+        0.2533,
+        0.3562,
+        0.3497,
+        0.1672,
+        0.3384
+      ],
+      "is_staff": false,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:29:18.505564Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_340381"
+    },
+    {
+      "appearance": [
+        0.3437,
+        0.1201,
+        0.5303,
+        0.4034,
+        0.2393,
+        0.3364
+      ],
+      "is_staff": false,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:27:43.116057Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_081229"
+    },
+    {
+      "appearance": [
+        0.439,
+        0.1965,
+        0.3769,
+        0.2671,
+        0.1472,
+        0.2996
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:07:56.947536Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_133187"
+    },
+    {
+      "appearance": [
+        0.5089,
+        0.171,
+        0.2527,
+        0.6263,
+        0.1787,
+        0.2239
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:07:18.791733Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_314270"
+    },
+    {
+      "appearance": [
+        0.5594,
+        0.1517,
+        0.3232,
+        0.3734,
+        0.2179,
+        0.4204
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:30:53.895072Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_740290"
+    },
+    {
+      "appearance": [
+        0.4617,
+        0.1198,
+        0.4288,
+        0.4785,
+        0.208,
+        0.4112
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:02:13.545310Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_928176"
+    },
+    {
+      "appearance": [
+        0.5893,
+        0.2242,
+        0.3068,
+        0.4814,
+        0.3179,
+        0.4539
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ENTRY_01",
+      "last_seen": "2026-04-10T12:21:45.770965Z",
+      "status": "exited",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_614337"
+    },
+    {
+      "appearance": [
+        0.4907,
+        0.135,
+        0.31,
+        0.4107,
+        0.1767,
+        0.3992
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:29:18.505564Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_655933"
+    },
+    {
+      "appearance": [
+        0.5058,
+        0.21,
+        0.3464,
+        0.4846,
+        0.1453,
+        0.4008
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:32:29.284579Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_611942"
+    },
+    {
+      "appearance": [
+        0.4468,
+        0.1517,
+        0.3511,
+        0.2973,
+        0.3609,
+        0.4819
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:07:37.869634Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_220282"
+    },
+    {
+      "appearance": [
+        0.6065,
+        0.1601,
+        0.2497,
+        0.5661,
+        0.1902,
+        0.3244
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:18:10.779014Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_081276"
+    },
+    {
+      "appearance": [
+        0.4314,
+        0.1982,
+        0.3235,
+        0.2763,
+        0.5111,
+        0.6157
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_ZONE_02",
+      "last_seen": "2026-04-10T12:18:45.596184Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_082288"
+    },
+    {
+      "appearance": [
+        0.4681,
+        0.2054,
+        0.4254,
+        0.3814,
+        0.2494,
+        0.6822
+      ],
+      "is_staff": true,
+      "last_camera_id": "ST1008_BILLING_01",
+      "last_seen": "2026-04-10T12:18:27.792208Z",
+      "status": "active",
+      "store_id": "ST1008",
+      "visitor_id": "VIS_466280"
+    }
+  ]
+}

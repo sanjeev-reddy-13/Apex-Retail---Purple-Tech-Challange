@@ -27,7 +27,7 @@ def render(data: dict) -> Table:
     return table
 
 
-def main(api_url: str = "http://localhost:8000", store_id: str = "STORE_BLR_002") -> None:
+def main(api_url: str = "http://localhost:8000", store_id: str = "ST1008") -> None:
     console = Console()
     with Live(console=console, refresh_per_second=2) as live:
         while True:
@@ -37,4 +37,3 @@ def main(api_url: str = "http://localhost:8000", store_id: str = "STORE_BLR_002"
 
 if __name__ == "__main__":
     main()
-
