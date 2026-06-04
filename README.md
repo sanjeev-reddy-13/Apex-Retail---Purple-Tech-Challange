@@ -109,9 +109,12 @@ python -m pipeline.replay data/events.jsonl --api-url http://localhost:8000 --de
 ```
 
 Keep `http://localhost:8000/dashboard` open while `pipeline.replay` runs; the visitor count, queue depth, conversion rate, and dwell table update as each event batch lands. This proves the detection output, ingest API, analytics layer, and dashboard are connected rather than only batch-processed.
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8f0b5636-d5f9-4a49-8f65-08311d6d891c" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/64bce467-f96b-4062-acb8-9ed235e7c88b" />
+
+
 
 ## Repository Safety
 
 `.gitignore` excludes ZIP files, video formats, and raw footage folders. The repository includes only small CSV/JSON fixtures needed for tests and demo runs. Do not upload the challenge videos or extracted raw footage to GitHub.
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a8ceaa11-591a-4097-8094-bc1d954679c3" />
