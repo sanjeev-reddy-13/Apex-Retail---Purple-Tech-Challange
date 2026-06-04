@@ -93,6 +93,11 @@ Web dashboard:
 http://localhost:8000/dashboard
 ```
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8f0b5636-d5f9-4a49-8f65-08311d6d891c" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/64bce467-f96b-4062-acb8-9ed235e7c88b" />
+
+
 Terminal dashboard:
 
 ```bash
@@ -109,10 +114,6 @@ python -m pipeline.replay data/events.jsonl --api-url http://localhost:8000 --de
 ```
 
 Keep `http://localhost:8000/dashboard` open while `pipeline.replay` runs; the visitor count, queue depth, conversion rate, and dwell table update as each event batch lands. This proves the detection output, ingest API, analytics layer, and dashboard are connected rather than only batch-processed.
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8f0b5636-d5f9-4a49-8f65-08311d6d891c" />
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/64bce467-f96b-4062-acb8-9ed235e7c88b" />
-
 
 
 ## Repository Safety
